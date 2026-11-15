@@ -13,14 +13,14 @@ const renderCallout = (callout: PolicyCallout) => {
   const bgColor = isImportant
     ? 'bg-amber-50/70 border-amber-200 text-amber-950'
     : isNote
-    ? 'bg-stone-50 border-stone-200 text-stone-800'
-    : 'bg-emerald-50/60 border-emerald-200 text-emerald-950';
+      ? 'bg-stone-50 border-stone-200 text-stone-800'
+      : 'bg-emerald-50/60 border-emerald-200 text-emerald-950';
 
   const iconColor = isImportant
     ? 'text-amber-600'
     : isNote
-    ? 'text-slate-500'
-    : 'text-emerald-600';
+      ? 'text-slate-500'
+      : 'text-emerald-600';
 
   const IconComponent = isImportant ? ShieldAlert : isNote ? AlertCircle : Info;
 
@@ -43,15 +43,15 @@ export const PolicySection: React.FC<PolicySectionProps> = ({ section }) => {
   return (
     <section
       id={section.id}
-      className="scroll-mt-20 py-6 sm:scroll-mt-24 sm:py-8 border-b border-stone-200 last:border-b-0 print-break-inside-avoid bg-white"
+      className="scroll-mt-20 py-6 sm:scroll-mt-24 sm:py-8 border-b border-stone-200 last:border-b-0 bg-white"
     >
       {/* Section Header */}
       <div className="pb-3 mb-4 border-b border-stone-100">
-        <div className="flex min-w-0 items-start gap-2.5">
+        <div className="flex items-baseline gap-2.5">
           <span className="pt-1 text-xs font-medium tabular-nums text-emerald-800">
             {String(section.number).padStart(2, '0')}
           </span>
-          <h2 className="min-w-0 break-words text-lg sm:text-xl font-semibold tracking-tight text-stone-950">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-stone-950">
             {section.title}
           </h2>
         </div>
@@ -81,7 +81,7 @@ export const PolicySection: React.FC<PolicySectionProps> = ({ section }) => {
 
       {/* Subsections */}
       {section.subsections && section.subsections.length > 0 && (
-        <div className="mt-7 space-y-7 pl-3 sm:pl-4 border-l border-stone-200">
+        <div className="mt-7 space-y-7 pl-4 border-l border-stone-200">
           {section.subsections.map((sub) => (
             <div key={sub.id} id={sub.id} className="scroll-mt-28 space-y-3 bg-white">
               <div>
@@ -93,11 +93,7 @@ export const PolicySection: React.FC<PolicySectionProps> = ({ section }) => {
               {sub.paragraphs && (
                 <div className="space-y-3 text-sm leading-7 text-stone-600">
                   {sub.paragraphs.map((sp, sIdx) => (
-                    <p key={sIdx}>
-                      {sp === 'Email: hello@subhanh.com' ? (
-                        <>Email: <a href="mailto:hello@subhanh.com" className="text-emerald-800 underline decoration-emerald-800/30 underline-offset-4 hover:decoration-emerald-800">hello@subhanh.com</a></>
-                      ) : sp}
-                    </p>
+                    <p key={sIdx}>{sp}</p>
                   ))}
                 </div>
               )}
@@ -123,9 +119,9 @@ export const PolicySection: React.FC<PolicySectionProps> = ({ section }) => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 w-full max-w-full items-center justify-between gap-2 break-words text-left text-xs font-medium text-emerald-700 hover:text-emerald-800 bg-white hover:bg-emerald-50/70 border border-emerald-300 rounded-lg px-3 py-2 transition-colors sm:w-auto sm:justify-start"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:text-emerald-800 bg-white hover:bg-emerald-50/70 border border-emerald-300 rounded-lg px-2.5 py-1.5 transition-colors"
                     >
-                      <span className="min-w-0">{link.text}</span>
+                      <span>{link.text}</span>
                       <ExternalLink className="w-3 h-3 text-emerald-600" />
                     </a>
                   ))}
@@ -149,10 +145,10 @@ export const PolicySection: React.FC<PolicySectionProps> = ({ section }) => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-w-0 p-3 rounded-lg border border-stone-200 hover:border-emerald-300 bg-white transition-colors flex items-start justify-between gap-2"
+                className="group p-3 rounded-lg border border-stone-200 hover:border-emerald-300 bg-white transition-colors flex items-start justify-between gap-2"
               >
                 <div>
-                  <div className="break-words text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-emerald-700 flex items-center gap-1.5">
+                  <div className="text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-emerald-700 flex items-center gap-1.5">
                     {link.text}
                   </div>
                   {link.description && (
