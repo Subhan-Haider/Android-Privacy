@@ -61,4 +61,4 @@ export const PrivacyPolicyPage: React.FC = () => (
     <Footer />
   </div>
 );
-term
+
