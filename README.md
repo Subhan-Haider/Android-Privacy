@@ -1,248 +1,96 @@
-# S. Tech Studio - Universal Android Privacy Policy Website
+<p align="center">
+  <img src="public/favicon.svg" width="72" alt="S. Tech Studio shield">
+</p>
 
-Official central, production-ready, reusable Privacy Policy website for all Android applications developed and published by **S. Tech Studio** (created by **Subhan Haider**).
+<h1 align="center">S. Tech Studio · Privacy & Terms</h1>
 
-- **Canonical Website URL:** [https://privacy.subhanh.com/](https://privacy.subhanh.com/)
-- **Official About Website:** [https://about.subhanh.com/](https://about.subhanh.com/)
-- **Official Support Portal:** [https://support.subhanh.com](https://support.subhanh.com)
-- **Effective & Last Updated Date:** November 15, 2026
+<p align="center">
+  Privacy policies for websites, Android apps, browser extensions and Windows apps.
+</p>
 
----
+<p align="center">
+  <a href="https://privacy.subhanh.com/"><strong>Open the policy portal</strong></a>
+  &nbsp; · &nbsp; <a href="https://privacy.subhanh.com/terms">Terms of Use</a>
+  &nbsp; · &nbsp; <a href="https://support.subhanh.com">Privacy requests</a>
+</p>
 
-## 1. Project Overview
+[![Policy homepage with four product cards and links to privacy policies and terms](docs/screenshots/home.png)](https://privacy.subhanh.com/)
 
-This project provides one central, legally cautious, beautifully designed Privacy Policy website for all mobile applications published by **S. Tech Studio**.
+## Find a policy
 
-Instead of writing, publishing, and updating separate privacy policies for every individual Android application, this single website acts as the central source of truth for:
-- Google Play Console store listings.
-- In-app "Settings" and "About" screens.
-- User data deletion and privacy rights requests.
-- Legal compliance across global jurisdictions (GDPR, CCPA/CPRA, Canadian PIPEDA, COPPA, Google Play Families Policy).
+Use the direct link for your product in its settings, help page or store listing. Each card also links to the shared Terms of Use.
 
-The policy is written using accurate, flexible phrasing:
-> *"Depending on the application, its features, permissions, configuration, and integrated third-party services, certain information may be collected, accessed, stored, or processed."*
+| Product | Privacy policy | Topics |
+| --- | --- | --- |
+| Website | [Website privacy](https://privacy.subhanh.com/website-privacy) | Cookies, hosting, forms and browser storage |
+| Android | [Android privacy](https://privacy.subhanh.com/privacy) | Device permissions, Firebase, advertising and notifications |
+| Browser extension | [Extension privacy](https://privacy.subhanh.com/extension-privacy) | Website access, selected text, browsing history and sync |
+| Microsoft app | [Microsoft app privacy](https://privacy.subhanh.com/microsoft-privacy) | Windows permissions, files, OneDrive and Store purchases |
 
-It explicitly distinguishes between offline utility apps (which process information locally on device) and cloud-connected apps (which integrate AdMob, Firebase, or OneSignal).
+## Inside a policy
 
----
+Use the topic links to jump to a section, or choose **Print** to print the document or save a PDF. The examples below show the extension and Microsoft app pages in narrow windows.
 
-## 2. Technologies Used
+<p align="center">
+  <a href="docs/screenshots/extension.png"><img src="docs/screenshots/extension.png" width="47%" alt="Extension policy showing permission shortcuts and the scope of coverage"></a>
+  &nbsp;
+  <a href="docs/screenshots/windows.png"><img src="docs/screenshots/windows.png" width="47%" alt="Windows app policy showing support links and the Microsoft Privacy Statement"></a>
+</p>
 
-- **React 19:** Modern component-based architecture for clean separation of concerns and reusable UI elements.
-- **TypeScript (Strict Mode):** Type-safe data structures preventing broken anchors or missing policy metadata.
-- **Vite 6:** Rapid local development server and optimized static asset bundler.
-- **Tailwind CSS 3.4:** Clean, utility-first styling with dedicated responsive breakpoints and `@media print` rules.
-- **Lucide React:** Minimal, lightweight SVG iconography.
-- **Standard Static Hosting:** Generates pure static HTML, CSS, and JS with zero runtime server or database dependencies.
+## Run locally
 
----
+The site uses React, TypeScript, Tailwind CSS and Vite. Use Node.js 22.12 or newer with npm.
 
-## 3. Installation & Local Development
-
-### Prerequisites
-- **Node.js:** v18.0.0 or higher (Node v20+ recommended)
-- **npm:** v9.0.0 or higher
-
-### Step-by-Step Commands
-
-```bash
-# 1. Clone or navigate to the project directory
-cd c:\Users\shah_\Videos\Websites\privicy
-
-# 2. Install dependencies
-npm install
-
-# 3. Start local development server
+```sh
+git clone https://github.com/Subhan-Haider/Android-Privacy.git
+cd Android-Privacy
+npm ci
 npm run dev
 ```
-Open your browser and navigate to `http://localhost:5173/` to view the live site.
+
+Open the local URL printed by Vite, usually [localhost:5173](http://localhost:5173).
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with Oxlint |
+| `npm run build` | Type-check the project and generate `dist/` |
+| `npm run preview` | Serve the latest production build locally |
+
+## Update a policy
+
+1. **Check the product first.** Confirm which permissions, providers and storage features the current release uses. Review the product-specific notice alongside the central policy.
+2. **Edit the corresponding source.** Keep section IDs stable so saved links still work.
+
+   | Document | Content | Page |
+   | --- | --- | --- |
+   | Website | [websitePrivacy.ts](src/content/websitePrivacy.ts) | [WebsitePrivacyPolicy.tsx](src/pages/WebsitePrivacyPolicy.tsx) |
+   | Android | [privacyPolicy.ts](src/content/privacyPolicy.ts) | [PrivacyPolicy.tsx](src/pages/PrivacyPolicy.tsx) |
+   | Browser extension | [extensionPrivacy.ts](src/content/extensionPrivacy.ts) | [ExtensionPrivacyPolicy.tsx](src/pages/ExtensionPrivacyPolicy.tsx) |
+   | Microsoft app | [microsoftPrivacy.ts](src/content/microsoftPrivacy.ts) | [MicrosoftPrivacyPolicy.tsx](src/pages/MicrosoftPrivacyPolicy.tsx) |
+   | Terms | [termsOfUse.ts](src/content/termsOfUse.ts) | [TermsOfUse.tsx](src/pages/TermsOfUse.tsx) |
+
+3. **Review dates and links.** Check the page and [shared configuration](src/config/site.ts) for the effective and updated dates. Update the relevant entry in the [sitemap](public/sitemap.xml).
+4. **Preview the result.** Check the homepage card, direct URL, section links, support destination and print preview. Run lint and build before publishing.
+
+For a new product, add a page to [the router](src/App.tsx), a card to [the homepage](src/pages/LandingPage.tsx) and an entry to the sitemap. Store README previews in [docs/screenshots](docs/screenshots).
+
+## Deploy
+
+Publish the contents of `dist/` at the domain root. The React app reads the URL path, so the server must return `index.html` when a visitor opens a policy URL directly.
+
+| Host | Routing configuration |
+| --- | --- |
+| Vercel | [vercel.json](vercel.json) |
+| Netlify or another host supporting redirect files | [public/_redirects](public/_redirects) |
+| Nginx | [nginx.conf](nginx.conf) |
+
+After deployment, open each policy URL in a new tab and refresh. If a direct link returns 404, check the host’s fallback rule. If it opens the homepage, compare the URL with the paths in the router.
+
+## Further reading
+
+- [Project guide](PROJECT_GUIDE.md) for the original Android portal architecture
+- [Privacy checklist](PRIVACY_COMPLIANCE_CHECKLIST.md) for Android release reviews
 
 ---
 
-## 4. Production Build
-
-To compile the application into static files ready for deployment:
-
-```bash
-npm run build
-```
-
-This executes:
-1. `tsc -b`: Validates all TypeScript types with zero errors.
-2. `vite build`: Bundles and minifies assets into the `dist/` directory.
-
-To test the compiled production build locally:
-```bash
-npm run preview
-```
-
----
-
-## 5. Project Structure
-
-```text
-privicy/
-├── public/
-│   ├── _redirects              # Static SPA fallback rule
-│   ├── favicon.svg             # Minimalist emerald privacy shield icon
-│   ├── robots.txt              # Search engine instructions
-│   └── sitemap.xml             # XML sitemap pointing to https://privacy.subhanh.com/
-├── src/
-│   ├── config/
-│   │   └── site.ts             # Developer info, URLs, dates, and SEO metadata
-│   ├── content/
-│   │   └── privacyPolicy.ts    # Complete content of all 31 policy sections
-│   ├── types/
-│   │   └── policy.ts           # TypeScript interfaces for sections, links, callouts
-│   ├── hooks/
-│   │   ├── useActiveSection.ts # IntersectionObserver active section tracking
-│   │   └── usePolicySearch.ts  # In-browser client-side search engine
-│   ├── components/
-│   │   ├── Header.tsx          # Sticky desktop header with mobile hamburger menu
-│   │   ├── Footer.tsx          # Studio attribution, copyright, and support notice
-│   │   ├── TableOfContents.tsx # Sticky TOC with section indicators
-│   │   ├── PolicySearch.tsx    # Search input and snippet popover
-│   │   ├── PolicySection.tsx   # Section renderer with subsections and links
-│   │   ├── BackToTop.tsx       # Floating scroll-to-top button
-│   │   ├── CopyLinkButton.tsx  # Direct URL hash clipboard copier
-│   │   └── NoticeBanner.tsx    # Header banner with metadata badges and print button
-│   ├── pages/
-│   │   └── PrivacyPolicy.tsx   # Two-column documentation layout
-│   ├── index.css               # Tailwind directives and print styling
-│   ├── App.tsx                 # Root application component
-│   └── main.tsx                # React application entry point
-├── PROJECT_GUIDE.md            # Detailed educational architecture guide
-├── PRIVACY_COMPLIANCE_CHECKLIST.md # Step-by-step checklist for Play Store app submissions
-├── nginx.conf                  # Production Nginx reverse-proxy configuration
-├── vercel.json                 # Vercel deployment and security header rules
-├── tailwind.config.js          # Tailwind styling configuration
-└── package.json                # Project dependencies and npm scripts
-```
-
----
-
-## 6. Website Configuration
-
-All global variables, URLs, and timestamps are centralized in `src/config/site.ts`:
-
-```typescript
-export const siteConfig = {
-  studioName: 'S. Tech Studio',
-  creatorName: 'Subhan Haider',
-  urls: {
-    privacy: 'https://privacy.subhanh.com/',
-    about: 'https://about.subhanh.com/',
-    support: 'https://support.subhanh.com',
-  },
-  dates: {
-    effectiveDate: 'November 15, 2026',
-    lastUpdated: 'November 15, 2026',
-    copyrightYear: '2026',
-  },
-};
-```
-Whenever you edit these values, the banner, metadata, footer, and legal references update automatically across the entire website.
-
----
-
-## 7. Policy Content Editing
-
-All 31 sections are maintained in `src/content/privacyPolicy.ts`.
-
-### Adding a New Section
-Add a new object to the `privacyPolicySections` array:
-```typescript
-{
-  id: 'new-service',
-  number: 32,
-  title: 'New Service Integration',
-  shortTitle: 'New Service',
-  paragraphs: [
-    'Explanation of how the new service handles data...',
-  ],
-  listItems: [
-    'Data item 1',
-    'Data item 2',
-  ],
-  links: [
-    { text: 'Official Documentation', url: 'https://example.com/docs' }
-  ]
-}
-```
-The Table of Contents, Search engine, and Section navigation will automatically include Section 32 without any additional code changes.
-
----
-
-## 8. Third-Party Services Covered
-
-The policy provides explicit, legally accurate sections for all standard Android services:
-- **Google AdMob:** Advertising identifiers (AAID), personalized vs. non-personalized ads, user ad controls.
-- **Firebase Cloud Messaging (FCM):** Push notification device tokens and delivery telemetry.
-- **Firebase Crashlytics:** Stack traces, device state at crash time, and diagnostics.
-- **Firebase Analytics:** App events, screen views, and user engagement metrics.
-- **Firebase Authentication:** Secure email/password and Google Sign-In identity management.
-- **Cloud Firestore & Realtime Database:** Cloud data storage and real-time syncing.
-- **Firebase Performance Monitoring:** App startup latency and network request diagnostics.
-- **Firebase Remote Config:** Feature flags and dynamic configuration.
-- **Firebase App Check:** Play Integrity backend abuse prevention.
-- **OneSignal:** Push notification orchestration and subscription IDs.
-- **Third-Party APIs:** External query processing (weather, maps, etc.).
-
----
-
-## 9. Production Deployment Guide
-
-The compiled website consists of static files in the `dist/` directory.
-
-### Deploying to Cloudflare Pages / Netlify / Vercel
-1. Push this repository to GitHub or GitLab.
-2. In your hosting dashboard, create a new project from your repository.
-3. Configure build settings:
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. The site will deploy in under 30 seconds.
-
-### Deploying to a Self-Hosted VPS (Nginx)
-1. Run `npm run build`.
-2. Transfer the contents of `dist/` to `/var/www/privacy.subhanh.com/dist`.
-3. Use the provided [nginx.conf](file:///c:/Users/shah_/Videos/Websites/privicy/nginx.conf) configuration for SSL, compression, and HTTP/2.
-
----
-
-## 10. Custom Domain & DNS Setup
-
-To connect **`privacy.subhanh.com`**:
-1. Log in to your DNS provider (e.g. Cloudflare, Namecheap, GoDaddy).
-2. Add a DNS record:
-   - **Type:** `CNAME`
-   - **Name / Host:** `privacy`
-   - **Target / Value:** Your hosting provider endpoint (e.g., `<your-project>.pages.dev` or `<your-app>.vercel.app`).
-3. If using a custom VPS, add an **A record**:
-   - **Type:** `A`
-   - **Name:** `privacy`
-   - **Value:** `Your Server IP Address`
-4. Enable **Automatic HTTPS / SSL** in your host settings.
-
----
-
-## 11. Troubleshooting
-
-| Issue | Cause | Solution |
-|---|---|---|
-| Build error `verbatimModuleSyntax` | Importing a TypeScript type as a regular JavaScript value | Use `import type { ... } from '...'` |
-| Anchor link jumps incorrectly | Fixed header overlapping content | Sections include `scroll-mt-24` Tailwind offset |
-| Changes to `site.ts` not showing | Stale development cache | Restart dev server with `npm run dev` or run `npm run build` |
-| Print layout includes menus | `@media print` rules overridden | Check that `no-print` class is present on header/aside elements |
-
----
-
-## 12. Additional Guides
-
-- 📖 **Detailed Architecture Guide:** Read [PROJECT_GUIDE.md](file:///c:/Users/shah_/Videos/Websites/privicy/PROJECT_GUIDE.md) to understand how every component works.
-- ✅ **Google Play Submission Checklist:** Follow [PRIVACY_COMPLIANCE_CHECKLIST.md](file:///c:/Users/shah_/Videos/Websites/privicy/PRIVACY_COMPLIANCE_CHECKLIST.md) before publishing any APK or AAB.
-
----
-
-## 📄 License & Attribution
-© 2026 S. Tech Studio. All rights reserved.  
-Created by **Subhan Haider**.
+© 2026 S. Tech Studio. All rights reserved. Created by [Subhan Haider](https://about.subhanh.com/).
