@@ -7,7 +7,7 @@ export const privacyPolicySections: PolicySection[] = [
     title: 'Introduction',
     shortTitle: 'Introduction',
     paragraphs: [
-      'Welcome to the official Privacy Policy for Android applications developed and published by S. Tech Studio, created by Subhan Haider. This Privacy Policy serves as the central privacy statement for our portfolio of mobile applications available on the Google Play Store and other authorized distribution channels.',
+      'Welcome to the Privacy Policy for this website and Android applications developed and published by S. Tech Studio, created by Subhan Haider. The website-specific practices and app-specific practices are described separately below.',
       'At S. Tech Studio, we believe that transparency is the foundation of digital trust. The purpose of this Privacy Policy is to clearly explain how information may be collected, accessed, processed, stored, transferred, and protected when you download, install, or interact with any of our mobile applications.',
       'Depending on the application, its features, permissions, configuration, and integrated third-party services, certain information may be collected, accessed, stored, or processed. Because each application in our catalog provides distinct functionality-ranging from offline utility tools to cloud-connected software-the actual information processed depends directly on the specific application you use and the features you choose to activate.',
     ],
@@ -23,12 +23,12 @@ export const privacyPolicySections: PolicySection[] = [
     title: 'Scope of This Policy',
     shortTitle: 'Scope',
     paragraphs: [
-      'This Privacy Policy applies to S. Tech Studio Android applications that include a link or reference to this document.',
-      'This policy governs data handling across our applications, associated software components, and customer support channels operated by S. Tech Studio. Individual applications may provide additional in-app disclosures, permission prompts, or contextual explanations at the point of feature activation.',
+      'This Privacy Policy applies to this policy website and to S. Tech Studio Android applications that include a link or reference to this document. The app sections describe practices that may apply in particular applications; they do not mean that this website uses those app features or services.',
+      'For this website, the policy covers the pages and links provided here. For apps, it covers data handling in the applications and associated software components. Individual applications may provide additional in-app disclosures, permission prompts, or contextual explanations at the point of feature activation.',
       'Where an individual application contains a specific privacy notice, in-app disclosure, or consent dialog, such specific disclosures supplement this policy. In the event of a direct conflict between an application-specific disclosure and this policy regarding a unique feature, the application-specific disclosure shall prevail for that specific application.',
     ],
     listItems: [
-      'Covers all Android applications published under the developer identity of S. Tech Studio.',
+      'Covers this policy website and Android applications published under the developer identity of S. Tech Studio.',
       'Encompasses local on-device operations, cloud interactions, and integrated software development kits (SDKs).',
       'Does not apply to independent third-party websites, external platforms, or third-party hardware manufacturers.',
     ],
@@ -821,7 +821,7 @@ export const privacyPolicySections: PolicySection[] = [
     title: 'Cookies and Tracking Technologies',
     shortTitle: 'Cookies & SDKs',
     paragraphs: [
-      'Because this website (https://privacy.subhanh.com/) is a lightweight, static legal documentation resource, it does not employ marketing cookies, behavioral tracking pixels, or third-party web analytics cookies.',
+      'This policy website does not use marketing cookies, behavioral tracking pixels, or third-party web analytics cookies. It requests font files from Google Fonts, which may receive basic connection information when your browser loads them. Other S. Tech Studio products may use cookies or similar technologies as described in product-specific notices.',
       'In our mobile applications, the technology landscape differs fundamentally from web browsers:',
     ],
     listItems: [
@@ -941,14 +941,25 @@ export const privacyPolicySections: PolicySection[] = [
     ],
   },
   {
+    id: 'website-privacy',
+    number: 33,
+    title: 'Using This Website',
+    shortTitle: 'This Website',
+    paragraphs: [
+      'This website publishes S. Tech Studio policy information. You can read the pages without creating an account or submitting information through a form on this site. If you follow a link to another website, that site handles your visit under its own privacy practices.',
+      'The website host may process basic connection information, such as an IP address, request time, and browser details, to deliver pages, maintain security, and diagnose service issues. This site also requests font files from Google Fonts; Google may receive connection information when your browser makes that request. The host’s and Google’s handling of information is governed by their own privacy documentation.',
+      'If you contact us through the linked support portal or by email, the information you choose to provide will be used to respond to your request. The support portal and email providers may process information under their own privacy terms.',
+    ],
+  },
+  {
     id: 'final-privacy-commitment',
-    number: 32,
+    number: 34,
     title: 'Final Privacy Commitment',
     shortTitle: 'Privacy Commitment',
     paragraphs: [
       'At S. Tech Studio, our commitment to your digital privacy is not a passive legal disclaimer-it is an active engineering standard. We believe that great software is built on transparency, technical restraint, and deep respect for the individuals who trust our applications every day.',
       'We will continue to engineer software that minimizes unnecessary data collection, embraces local processing wherever technically possible, vets third-party integrations with diligence, and provides you with intuitive, accessible controls over your personal information.',
-      'Thank you for using applications developed and published by S. Tech Studio.',
+      'Thank you for using this website and applications developed and published by S. Tech Studio.',
     ],
   },
 ];

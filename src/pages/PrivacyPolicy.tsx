@@ -19,7 +19,7 @@ export const PrivacyPolicyPage: React.FC = () => (
             Privacy Policy
           </h1>
           <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-            This policy applies universally to Android applications developed and published by {siteConfig.studioName}, created by {siteConfig.creatorName}.
+            This policy covers this website and Android applications published by {siteConfig.studioName}, created by {siteConfig.creatorName}.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-stone-500 border-t border-stone-200 pt-2">
             <span>Effective Date: <strong className="text-stone-700">{siteConfig.dates.effectiveDate}</strong></span>
@@ -30,7 +30,7 @@ export const PrivacyPolicyPage: React.FC = () => (
 
         {/* Screen-only subtitle */}
         <header className="no-print mb-2 border-b border-stone-200 pb-6 text-sm leading-6 text-stone-600">
-          This policy applies to Android applications published by {siteConfig.studioName}, created by {siteConfig.creatorName}.
+          This policy covers this website and Android applications published by {siteConfig.studioName}, created by {siteConfig.creatorName}.
         </header>
 
         {/* Policy Sections */}

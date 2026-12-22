@@ -105,8 +105,18 @@ export const termsOfUseSections: PolicySection[] = [
     ],
   },
   {
+    id: 'website-use',
+    number: 12,
+    title: 'Using This Website',
+    shortTitle: 'Website Use',
+    paragraphs: [
+      'You may use this website to read S. Tech Studio policies and information. Please use it lawfully and do not attempt to disrupt, damage, or gain unauthorized access to the website or its hosting services.',
+      'This website may link to external services, including the support portal. Those services are operated by others and have their own terms. S. Tech Studio is not responsible for their availability or content.',
+    ],
+  },
+  {
     id: 'term-changes',
-    number: 11,
+    number: 13,
     title: 'Changes to These Terms',
     shortTitle: 'Changes to Terms',
     paragraphs: [
@@ -116,7 +126,7 @@ export const termsOfUseSections: PolicySection[] = [
   },
   {
     id: 'contact-and-law',
-    number: 12,
+    number: 14,
     title: 'Questions and Contact',
     shortTitle: 'Contact',
     paragraphs: [
