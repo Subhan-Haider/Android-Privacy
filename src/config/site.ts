@@ -23,13 +23,13 @@ export const siteConfig: SiteConfig = {
   studioName: 'S. Tech Studio',
   creatorName: 'Subhan Haider',
   urls: {
-    privacy: 'https://privacy.subhanh.com/',
+    privacy: 'https://privacy.subhanh.com/privacy',
     about: 'https://about.subhanh.com/',
     support: 'https://support.subhanh.com',
   },
   dates: {
     effectiveDate: 'November 15, 2026',
-    lastUpdated: 'November 15, 2026',
+    lastUpdated: 'December 15, 2026',
     copyrightYear: '2026',
   },
   meta: {
