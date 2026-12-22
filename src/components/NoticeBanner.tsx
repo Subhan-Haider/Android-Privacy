@@ -3,11 +3,15 @@ import { ArrowUpRight, Printer } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
 interface NoticeBannerProps {
+  effective?: string;
+  updated?: string;
   title?: string;
   description?: string;
 }
 
 export const NoticeBanner: React.FC<NoticeBannerProps> = ({
+  effective = siteConfig.dates.effectiveDate,
+  updated = siteConfig.dates.lastUpdated,
   title = 'Privacy, clearly.',
   description = `How ${siteConfig.studioName} applications for Android handle information and protect your privacy.`,
 }) => (
@@ -23,8 +27,8 @@ export const NoticeBanner: React.FC<NoticeBannerProps> = ({
             </button>
         </div>
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-stone-200 pt-4 text-xs text-stone-500">
-          <span>Effective {siteConfig.dates.effectiveDate}</span>
-          <span>Updated {siteConfig.dates.lastUpdated}</span>
+          <span>Effective {effective}</span>
+          <span>Updated {updated}</span>
           <a className="inline-flex items-center gap-1 text-emerald-800 hover:text-emerald-950" href={siteConfig.urls.support} target="_blank" rel="noopener noreferrer">Questions or requests <ArrowUpRight className="h-3 w-3" /></a>
         </div>
       </div>
